@@ -21,3 +21,8 @@ update the `og:url` / `og:image` tags in `index.html` so WhatsApp previews work.
 `posters/poster.html` is a 1080×1920 poster template (emerald & gold design). Run
 `python3 posters/render.py` to export `posters/output/housewarming-poster-{ta,en}.{png,jpg}`
 (needs `pip install playwright pillow` and `playwright install chromium`).
+
+## After editing CSS/JS
+
+GitHub Pages lets browsers cache files for ~10 minutes. When you change `css/style.css` or `js/main.js`,
+bump the `?v=...` tag on their links in `index.html` so visitors always get the new files.
