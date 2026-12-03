@@ -146,10 +146,42 @@
     reveals.forEach((el) => el.classList.add("in"));
   }
 
-  /* ---------- Falling petals ---------- */
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  /* ---------- Welcome screen ---------- */
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function burstPetals() {
     const wrap = $("#petals");
-    const count = innerWidth < 600 ? 10 : 16;
+    for (let i = 0; i < 36; i++) {
+      const p = document.createElement("span");
+      p.className = "petal burst";
+      const s = 9 + Math.random() * 10;
+      p.style.setProperty("--s", s + "px");
+      wrap.appendChild(p);
+      const angle = Math.random() * Math.PI * 2;
+      const dist = 120 + Math.random() * Math.min(innerWidth, 520) * 0.6;
+      const dx = Math.cos(angle) * dist;
+      const dy = Math.sin(angle) * dist - 60;
+      const anim = p.animate([
+        { transform: "translate(-50%,-50%) scale(.4) rotate(0deg)", opacity: 1 },
+        { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1) rotate(${Math.random() * 360}deg)`, opacity: 1, offset: 0.55 },
+        { transform: `translate(calc(-50% + ${dx * 1.15}px), calc(-50% + ${dy + 260}px)) scale(.9) rotate(${Math.random() * 540}deg)`, opacity: 0 },
+      ], { duration: 1800 + Math.random() * 900, easing: "cubic-bezier(.2,.7,.3,1)" });
+      anim.onfinish = () => p.remove();
+    }
+  }
+
+  function openInvitation() {
+    document.body.classList.add("is-open");
+    document.body.classList.remove("is-locked");
+    window.scrollTo(0, 0);
+    if (!reduceMotion) burstPetals();
+  }
+  $("#open-btn").addEventListener("click", openInvitation);
+
+  /* ---------- Falling petals ---------- */
+  if (!reduceMotion) {
+    const wrap = $("#petals");
+    const count = innerWidth < 600 ? 7 : 14;
     for (let i = 0; i < count; i++) {
       const p = document.createElement("span");
       p.className = "petal";

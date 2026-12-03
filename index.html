@@ -19,10 +19,20 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans:wght@400;600&family=Noto+Serif+Tamil:wght@500;700&family=Noto+Serif:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Arima+Madurai:wght@700;800&family=Cinzel:wght@500;600&family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Mukta+Malar:wght@400;600;700&family=Tiro+Tamil:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="is-locked">
+  <!-- Reusable ornament -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="orn" viewBox="0 0 220 24">
+      <path d="M0 12h82M138 12h82" stroke="currentColor" stroke-width="1" fill="none"/>
+      <path d="M110 3l7 9-7 9-7-9z" fill="currentColor"/>
+      <path d="M94 12l5-5 5 5-5 5zM116 12l5-5 5 5-5 5z" fill="none" stroke="currentColor" stroke-width="1"/>
+      <circle cx="84" cy="12" r="2" fill="currentColor"/><circle cx="136" cy="12" r="2" fill="currentColor"/>
+    </symbol>
+  </svg>
+
   <div class="petals" id="petals" aria-hidden="true"></div>
 
   <!-- Language switch -->
@@ -30,6 +40,28 @@
     <button type="button" data-set-lang="ta" aria-pressed="true">தமிழ்</button>
     <button type="button" data-set-lang="en" aria-pressed="false">English</button>
   </nav>
+
+  <!-- Welcome screen -->
+  <div class="splash" id="splash">
+    <div class="splash-inner">
+      <p class="pillaiyar" aria-hidden="true">உ</p>
+      <div class="ganesha-wrap">
+        <img class="ganesha" src="assets/images/ganesha.png" alt="Lord Ganesha" width="117" height="166">
+      </div>
+      <p class="splash-kicker">
+        <span class="t ta">அன்புடன் அழைக்கிறோம்</span>
+        <span class="t en">With joy, we invite you</span>
+      </p>
+      <h2 class="splash-title">
+        <span class="t ta">புதுமனை புகுவிழா</span>
+        <span class="t en">Housewarming</span>
+      </h2>
+      <button class="open-btn" type="button" id="open-btn">
+        <span class="t inline ta">அழைப்பிதழைத் திற</span>
+        <span class="t inline en">Open Invitation</span>
+      </button>
+    </div>
+  </div>
 
   <main class="card" id="card">
 
@@ -43,12 +75,18 @@
       <!-- Header -->
       <header class="reveal header">
         <p class="pillaiyar" aria-hidden="true">உ</p>
-        <img class="ganesha" src="assets/images/ganesha.png" alt="Lord Ganesha" width="117" height="170">
+        <div class="ganesha-wrap">
+          <img class="ganesha" src="assets/images/ganesha.png" alt="Lord Ganesha" width="117" height="166">
+        </div>
+        <p class="eyebrow">
+          <span class="t ta">அன்பு அழைப்பிதழ்</span>
+          <span class="t en">Together with our families</span>
+        </p>
         <h1 class="title">
           <span class="t ta">புதுமனை புகுவிழா</span>
-          <span class="t en">Housewarming Invitation</span>
+          <span class="t en">Housewarming <small>Invitation</small></span>
         </h1>
-        <div class="divider" aria-hidden="true"><span></span><i>❀</i><span></span></div>
+        <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
       </header>
 
       <!-- Blessing -->
@@ -59,13 +97,27 @@
 
       <!-- Date & time -->
       <section class="reveal date-card" aria-label="Date and time">
-        <p class="date-main">
-          <span class="t ta">(14-12-2026) திங்கட்கிழமை</span>
-          <span class="t en">Monday, 14 December 2026</span>
+        <p class="label">
+          <span class="t ta">நாள் &amp; நேரம்</span>
+          <span class="t en">Save the date</span>
         </p>
-        <p class="date-sub">
-          <span class="t ta">விடியற்காலை 4-30 மணிக்குமேல் 6-00 மணிக்குள்</span>
-          <span class="t en">4:30 to 6:00 a.m.</span>
+        <div class="dc-row">
+          <div class="dc-num" aria-hidden="true">14</div>
+          <div class="dc-info">
+            <p class="dc-weekday">
+              <span class="t ta">திங்கட்கிழமை</span>
+              <span class="t en">Monday</span>
+            </p>
+            <p class="dc-month">
+              <span class="t ta">14-12-2026</span>
+              <span class="t en">December 2026</span>
+            </p>
+          </div>
+        </div>
+        <p class="dc-time">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="4.2"/><path d="M12 3v3M4.2 8.2l2.1 2.1M19.8 8.2l-2.1 2.1M1.5 17h3M19.5 17h3M2 21h20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>
+          <span class="t inline ta">விடியற்காலை 4-30 மணிக்குமேல் 6-00 மணிக்குள்</span>
+          <span class="t inline en">4:30 to 6:00 a.m.</span>
         </p>
       </section>
 
@@ -89,6 +141,11 @@
 
       <!-- Venue -->
       <section class="reveal venue" aria-label="Venue">
+        <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
+        <p class="label">
+          <span class="t ta">இடம்</span>
+          <span class="t en">Venue</span>
+        </p>
         <address>
           <span class="t ta">வேலூர் மாவட்டம், குடியாத்தம் தாலுக்கா,<br>தாழையாத்தம், கூடநகரம் ரோடு,<br>இராஜாஜி தெரு, வள்ளலார் நகர், நெ. 115</span>
           <span class="t en">No. 115, Rajaji Street, Vallalar Nagar,<br>Koodanagaram Road, Thazhaiyatham,<br>Gudiyatham Taluk, Vellore District.</span>
@@ -126,7 +183,11 @@
 
       <!-- Hosts -->
       <footer class="reveal hosts">
-        <div class="divider small" aria-hidden="true"><span></span></div>
+        <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
+        <p class="label">
+          <span class="t ta">அன்புடன்</span>
+          <span class="t en">With love</span>
+        </p>
         <p class="hosts-lead">
           <span class="t ta">இரா. இரமேஷ்பாபு DSP (Retd.) - உமாராணி</span>
           <span class="t en">R. Ramesh Babu, DSP (Retd.) &amp; R Umarani</span>
