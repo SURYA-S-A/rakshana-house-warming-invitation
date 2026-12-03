@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<!--
+  Poster template (1080 x 1920). Open with ?lang=ta or ?lang=en, or run posters/render.py
+  to export both as PNG/JPG images.
+-->
+<html lang="ta">
+<head>
+  <meta charset="utf-8">
+  <title>Housewarming poster</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600&family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Hind+Madurai:wght@500;600;700&family=Noto+Serif+Tamil:wght@500;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --emerald: #0f4a3c;
+      --emerald-deep: #082c24;
+      --emerald-mid: #17604d;
+      --ivory: #fff8e6;
+      --ivory-2: #f8e9c4;
+      --gold: #b8893c;
+      --gold-light: #e8c97f;
+      --gold-foil: linear-gradient(120deg, #8a5a1c 0%, #d9b25f 25%, #fbe7a6 47%, #c99a43 70%, #8a5a1c 100%);
+      --crimson: #a3204f;
+      --ink: #123d32;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1080px; height: 1920px; overflow: hidden; }
+    body {
+      position: relative;
+      font-family: "EB Garamond", serif;
+      color: var(--ink);
+      font-variant-numeric: lining-nums;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(232, 201, 127, .16), transparent 50%),
+        radial-gradient(circle, rgba(232, 201, 127, .13) 2px, transparent 2.6px) 0 0 / 40px 40px,
+        linear-gradient(170deg, var(--emerald-mid), var(--emerald-deep) 70%);
+    }
+    html[lang="ta"] .en, html[lang="en"] .ta { display: none !important; }
+
+    /* ivory panel */
+    .panel {
+      position: absolute; inset: 44px;
+      border-radius: 40px; overflow: hidden;
+      background:
+                linear-gradient(#fef4db 0, #fef4db 460px, rgba(254,244,219,0) 900px),
+        linear-gradient(180deg, #fef4db, #fbedc9 60%, #f6e2b3 100%);
+      box-shadow: 0 0 0 3px var(--gold), 0 0 0 10px var(--emerald-deep), 0 0 0 12px rgba(232, 201, 127, .7), 0 30px 60px rgba(0,0,0,.5);
+    }
+    .panel::after { content: ""; position: absolute; inset: 16px; border: 2px solid rgba(184, 137, 60, .55); border-radius: 26px; pointer-events: none; z-index: 5; }
+    .panel::before { content: ""; position: absolute; inset: 24px; border: 1px solid rgba(184, 137, 60, .35); border-radius: 20px; pointer-events: none; z-index: 5; }
+
+    .grain { position: absolute; inset: 0; z-index: 4; pointer-events: none; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .42  0 0 0 0 .2  0 0 0 .05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+    .deco { position: absolute; display: block; }
+    .garland { top: 0; left: 150px; width: 700px; z-index: 1; }
+    .corner-l, .corner-r { top: 0; width: 215px; z-index: 2; -webkit-mask-composite: source-in; mask-composite: intersect; }
+    .corner-l { left: 0;  -webkit-mask-image: linear-gradient(to right, #000 80%, transparent), linear-gradient(to bottom, #000 93%, transparent);
+                          mask-image: linear-gradient(to right, #000 80%, transparent), linear-gradient(to bottom, #000 93%, transparent); }
+    .corner-r { right: 0; -webkit-mask-image: linear-gradient(to left, #000 80%, transparent), linear-gradient(to bottom, #000 93%, transparent);
+                          mask-image: linear-gradient(to left, #000 80%, transparent), linear-gradient(to bottom, #000 93%, transparent); }
+    .lotus-l { bottom: 0; left: 0; width: 290px; z-index: 1; }
+    .lotus-r { bottom: 0; right: 0; width: 290px; z-index: 1; }
+
+    .stack { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 92px 0 0; }
+
+    .pillaiyar { font: 800 46px/1 "Noto Serif Tamil", serif; color: var(--crimson); }
+
+    /* medallion */
+    .medal { position: relative; width: 280px; height: 280px; margin-top: 22px; flex: none; }
+    .medal .rays {
+      position: absolute; left: 50%; top: 50%; width: 700px; height: 700px; transform: translate(-50%, -50%);
+      background: repeating-conic-gradient(from 0deg, rgba(232, 201, 127, .55) 0 3deg, transparent 3deg 9deg);
+      -webkit-mask: radial-gradient(circle, #000 20%, transparent 62%); mask: radial-gradient(circle, #000 20%, transparent 62%);
+    }
+    .medal .ring {
+      position: absolute; inset: 0; border-radius: 50%;
+      background: radial-gradient(circle at 50% 38%, #fffdf2, #fbeec9 70%, #f0d99c);
+      box-shadow: 0 0 0 6px var(--gold), 0 0 0 12px var(--ivory), 0 0 0 14px var(--gold), 0 0 0 24px rgba(184,137,60,.14), 0 18px 40px rgba(15,74,60,.28);
+    }
+    .medal img { position: absolute; left: 50%; top: 50%; width: 165px; transform: translate(-50%, -50%); filter: drop-shadow(0 6px 10px rgba(74,18,48,.3)); }
+
+    /* title */
+    .title { margin-top: 44px; }
+    html[lang="en"] .title .en { font: 900 86px/1 "Cinzel Decorative", serif; letter-spacing: .02em; color: var(--emerald); text-shadow: 0 2px 0 #fff, 0 6px 14px rgba(15,74,60,.2); }
+    html[lang="en"] .title .sub { display: block; margin-top: 16px; font: 600 34px/1 "Cinzel", serif; letter-spacing: .5em; text-indent: .5em; color: var(--gold); text-transform: uppercase; }
+    html[lang="ta"] .title .ta { font: 800 92px/1.18 "Noto Serif Tamil", serif; color: var(--emerald); text-shadow: 0 2px 0 #fff, 0 6px 14px rgba(15,74,60,.2); }
+    html[lang="ta"] .title .ta br { display: block; }
+    html[lang="ta"] .medal { width: 250px; height: 250px; margin-top: 14px; }
+    html[lang="ta"] .medal img { width: 148px; }
+    html[lang="ta"] .title { margin-top: 30px; }
+    html[lang="ta"] .banner-wrap { margin-top: 26px; }
+    html[lang="ta"] .venue-row { margin-top: 28px; }
+    html[lang="ta"] .hosts { margin-top: 22px; }
+    .orn { margin-top: 16px; display: flex; align-items: center; justify-content: center; gap: 16px; color: var(--gold); }
+    .orn span { width: 230px; height: 2px; background: linear-gradient(90deg, transparent, var(--gold)); }
+    .orn span:last-child { transform: scaleX(-1); }
+    .orn i { font-style: normal; font-size: 28px; line-height: 1; }
+
+    /* blessing */
+    .blessing { margin-top: 22px; padding: 0 118px; }
+    html[lang="en"] .blessing p { font: italic 500 41px/1.45 "EB Garamond", serif; }
+    html[lang="ta"] .blessing p { font: 500 30px/1.75 "Noto Serif Tamil", serif; }
+
+    /* date banner */
+    .banner-wrap { margin-top: 34px; }
+    .banner { position: relative; width: 880px; padding: 5px; background: var(--gold-foil);
+      clip-path: polygon(34px 0, calc(100% - 34px) 0, 100% 50%, calc(100% - 34px) 100%, 34px 100%, 0 50%); }
+    .banner .in { padding: 28px 80px 30px; text-align: center; color: var(--ivory);
+      background: radial-gradient(circle at 20% 0%, rgba(255,255,255,.14), transparent 50%), linear-gradient(135deg, var(--emerald-mid), var(--emerald) 55%, var(--emerald-deep));
+      clip-path: polygon(31px 0, calc(100% - 31px) 0, 100% 50%, calc(100% - 31px) 100%, 31px 100%, 0 50%); }
+    .banner .d1 { display: block; }
+    .banner-shadow { filter: drop-shadow(0 14px 16px rgba(15,74,60,.35)); }
+    html[lang="en"] .banner .d1 { font: 600 46px/1.2 "Cinzel", serif; letter-spacing: .04em; white-space: nowrap; }
+    html[lang="en"] .banner .d2 { display: block; margin-top: 8px; font: italic 600 44px/1.2 "EB Garamond", serif; color: var(--gold-light); }
+    html[lang="ta"] .banner .d1 { font: 700 41px/1.4 "Hind Madurai", sans-serif; white-space: nowrap; }
+    html[lang="ta"] .banner .d2 { display: block; margin-top: 8px; font: 600 29px/1.45 "Hind Madurai", sans-serif; color: var(--gold-light); white-space: nowrap; }
+
+    /* venue + QR */
+    .venue-row { margin-top: 38px; width: 100%; padding: 0 118px; display: flex; align-items: center; justify-content: space-between; gap: 40px; }
+    .venue { flex: 1; text-align: left; }
+    .venue .kicker { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; color: var(--gold); }
+    .venue .kicker::after { content: ""; flex: 0 0 120px; height: 2px; background: linear-gradient(90deg, var(--gold), transparent); }
+    .venue .pin { width: 34px; height: 34px; fill: var(--crimson); flex: none; }
+    html[lang="en"] .venue address { font: 600 38px/1.4 "EB Garamond", serif; font-style: normal; }
+    html[lang="ta"] .venue address { font: 500 30px/1.8 "Noto Serif Tamil", serif; font-style: normal; }
+    .qr { width: 220px; flex: none; text-align: center; }
+    .qr .box { padding: 12px; background: #fff; border-radius: 20px; box-shadow: 0 0 0 2px var(--gold), 0 0 0 8px #fff8e6, 0 0 0 10px rgba(184,137,60,.6), 0 12px 24px rgba(15,74,60,.25); }
+    .qr img { display: block; width: 100%; border-radius: 8px; }
+    .qr p { margin-top: 24px; }
+    html[lang="en"] .qr p { font: italic 600 30px/1.2 "EB Garamond", serif; }
+    html[lang="ta"] .qr p { font: 600 25px/1.4 "Hind Madurai", sans-serif; }
+
+    /* hosts */
+    .hosts { margin-top: 30px; padding: 0 60px; }
+    .hosts .line { display: block; width: 360px; height: 2px; margin: 0 auto 18px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+    html[lang="en"] .hosts .lead { font: 700 44px/1.25 "EB Garamond", serif; color: var(--crimson); }
+    html[lang="en"] .hosts .sub  { margin-top: 4px; font: 600 36px/1.35 "EB Garamond", serif; }
+    html[lang="ta"] .hosts .lead { font: 800 36px/1.5 "Noto Serif Tamil", serif; color: var(--crimson); white-space: nowrap; }
+    html[lang="ta"] .hosts .sub  { margin-top: 2px; font: 600 31px/1.55 "Hind Madurai", sans-serif; }
+    .hosts .sub { display: block; }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <img class="deco garland"  src="../assets/images/garland.png" alt="">
+    <img class="deco corner-l" src="../assets/images/corner-left.png" alt="">
+    <img class="deco corner-r" src="../assets/images/corner-right.png" alt="">
+    <img class="deco lotus-l"  src="../assets/images/lotus-left.png" alt="">
+    <img class="deco lotus-r"  src="../assets/images/lotus-right.png" alt="">
+
+    <div class="grain"></div>
+    <div class="stack">
+      <div class="pillaiyar">உ</div>
+
+      <div class="medal"><div class="rays"></div><div class="ring"></div><img src="../assets/images/ganesha.png" alt=""></div>
+
+      <div class="title">
+        <div class="ta">புதுமனை<br>புகுவிழா</div>
+        <div class="en">Housewarming<span class="sub">Invitation</span></div>
+      </div>
+
+      <div class="orn"><span></span><i>❖</i><span></span></div>
+
+      <div class="blessing">
+        <p class="ta">இறைவன் அருளாலும் பெரியோர்களின் ஆசிகளாலும் ஆன ஆண்டவன் அருள் இல்ல புதுமனை புகு விழாவிற்கு வருகை தரும் அன்பு உள்ளங்களை இரு கரம் கூப்பி வருக வருக என அன்புடன் வரவேற்கிறோம்</p>
+        <p class="en">We’re so happy to welcome you and your family as we celebrate this new chapter in our lives. Please join us for a day filled with laughter and joy. Having you with us will make it even more special.</p>
+      </div>
+
+      <div class="banner-wrap banner-shadow">
+        <div class="banner"><div class="in">
+          <span class="d1 ta">திங்கட்கிழமை, 14 டிசம்பர் 2026</span>
+          <span class="d2 ta">விடியற்காலை 4:30 மணிக்குமேல் 6:00 மணிக்குள்</span>
+          <span class="d1 en">Monday, 14 December 2026</span>
+          <span class="d2 en">4:30 to 6:00 a.m.</span>
+        </div></div>
+      </div>
+
+      <div class="venue-row">
+      <div class="venue">
+        <div class="kicker"><svg class="pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></div>
+        <address>
+          <span class="ta">வேலூர் மாவட்டம், குடியாத்தம் தாலுக்கா, தாழையாத்தம், கூடநகரம் ரோடு, இராஜாஜி தெரு, வள்ளலார் நகர், நெ. 115</span>
+          <span class="en">No. 115, Rajaji Street, Vallalar Nagar, Koodanagaram Road, Thazhaiyatham, Gudiyatham Taluk, Vellore District.</span>
+        </address>
+      </div>
+      <div class="qr">
+        <div class="box"><img src="../assets/images/location-qr.png" alt=""></div>
+        <p class="ta">இடத்தைக் காண ஸ்கேன் செய்யவும்</p>
+        <p class="en">Scan for location</p>
+      </div>
+      </div>
+
+      <div class="hosts">
+        <span class="line"></span>
+        <div class="lead ta">இரா. இரமேஷ்பாபு DSP (Retd.) - உமாராணி</div>
+        <div class="lead en">R. Ramesh Babu, DSP (Retd.) &amp; R Umarani</div>
+        <span class="sub ta">R. பிரவின் - R. யாமினி</span>
+        <span class="sub ta">R. இரக்‌ஷனா • P.Y. ஷஷாங்க்</span>
+        <span class="sub en">R. Praveen • Yamini R</span>
+        <span class="sub en">Rakshana R • P. Y. Shashank</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const l = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "ta";
+    document.documentElement.lang = l;
+  </script>
+</body>
+</html>
