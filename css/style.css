@@ -359,3 +359,15 @@ html[data-lang="ta"] .originals { font: 400 .85rem/1.8 var(--ui-ta); }
   .reveal { opacity: 1; transform: none; }
   .petals { display: none; }
 }
+
+/* ---------- Failsafe: no JavaScript, or js/main.js failed to start ----------
+   Hide the welcome screen, show the whole card, and show Tamil + English together. */
+.no-js body, .no-js body.is-locked { overflow: auto; height: auto; }
+.no-js .splash, .no-js .lang-switch, .no-js .petals { display: none; }
+.no-js .card { opacity: 1; animation: none; }
+.no-js .reveal { opacity: 1; transform: none; }
+.no-js[data-lang] .ta, .no-js[data-lang] .en { display: block; }
+.no-js[data-lang] .t.inline { display: inline; }
+.no-js .ta { margin-bottom: .15em; }
+.no-js .btn[id] { display: none; } /* calendar / share need JavaScript */
+.no-js .t.inline + .t.inline { margin-left: .5em; }

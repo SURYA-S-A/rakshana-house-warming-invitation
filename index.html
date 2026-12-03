@@ -1,8 +1,16 @@
 <!DOCTYPE html>
-<html lang="ta" data-lang="ta">
+<html lang="ta" data-lang="ta" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Failsafe (plain old JavaScript on purpose): JS on => "js"; if js/main.js never starts
+       (very old browser, blocked script, parse error), show the card and both languages. -->
+  <script>
+    document.documentElement.className = "js";
+    setTimeout(function () {
+      if (!window.__inviteReady) { document.documentElement.className = "no-js"; }
+    }, 4000);
+  </script>
   <title>புதுமனை புகுவிழா · Housewarming Invitation — 14 Dec 2026</title>
   <meta name="description" content="You are warmly invited to the housewarming of Ramesh Babu & Umarani's family — Monday, 14 December 2026, Thazhaiyatham, Gudiyatham. | புதுமனை புகுவிழா அழைப்பிதழ் — 14-12-2026.">
   <meta name="theme-color" content="#4a1230">
