@@ -22,4 +22,14 @@ with sync_playwright() as p:
         page.screenshot(path=str(png))
         Image.open(png).convert("RGB").save(out / f"housewarming-poster-{lang}.jpg", quality=92, optimize=True)
         print("saved", png.name)
+    # social-share preview (1200x630) used in the <meta og:image> tags
+    page = browser.new_page(viewport={"width": 1200, "height": 630})
+    page.goto(f"file://{here / 'og.html'}")
+    page.evaluate("document.fonts.ready")
+    page.wait_for_timeout(1200)
+    og_png = out / "og-preview.png"
+    page.screenshot(path=str(og_png))
+    Image.open(og_png).convert("RGB").save(here.parent / "assets" / "images" / "og-preview-2.jpg", quality=88, optimize=True)
+    og_png.unlink()
+    print("saved assets/images/og-preview-2.jpg")
     browser.close()
